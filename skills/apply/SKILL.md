@@ -156,6 +156,47 @@ git commit -m "初始化：应用 docs-framework V2 文档体系
 
 ---
 
+## V2 新增功能说明
+
+### 权威矩阵（自动冲突判定）
+
+应用框架时，项目开发者可使用权威矩阵自动判定文档冲突：
+
+**事实链**（信息准确度）：`源码 > ARCHITECTURE > reference > decisions > AGENTS > guides > history`
+- 用途：当有人问"这个参数叫什么"时
+- 示例：源码和 reference 表格不一致 → 信源码（参考表过期）
+
+**操作链**（行为合规性）：`AGENTS > guides > ARCHITECTURE > decisions > reference > history`
+- 用途：当有人问"我该怎么做"时
+- 示例：AGENTS.md 禁止某操作，guide 建议这样做 → 遵守 AGENTS.md
+
+详见 `template/docs/meta/README.md` § 权威矩阵。
+
+### 分级复制规则（防止信息漂移）
+
+文档间引用时，遵守分级复制规则：
+
+| 级 | 规则 | 标注 | 场景 |
+|----|------|------|------|
+| L1 | 仅链接，不复制 | `@see docs/reference/config.md` | **默认**，所有引用 |
+| L2 | 复制 1-3 行摘要 | `@summary from:docs/reference/config.md` | 快速查询 |
+| L3 | 完整复制+日期 | `@snapshot from:docs/reference/config.md verified:2025-01-15` | 稳定规范 |
+
+好处：修改一处，影响范围自动受限（无需全文搜索）。
+
+### 内容契约（显式职责边界）
+
+应用框架后，每个文件的内容范围已明确定义（见 `template/docs/meta/README.md` § 内容契约）：
+
+- `README.md` — 只写快速开始，不写架构
+- `AGENTS.md` — 只写编码规范，不写用户指南
+- `ARCHITECTURE.md` — 只写设计意图，不写操作步骤
+- 等等
+
+好处：维护者知道每个事实应该放在哪，避免重复和冲突。
+
+---
+
 ## 常见问题
 
 **Q: 如果项目已有 docs/ 目录，怎么办？**
@@ -174,18 +215,170 @@ A: 重大架构决策时（选技术栈、改分层、重构模块等）。日�
 
 A: V2 中 `skills/` 被重命名为 `guides/`（解决名称冲突）。它们是同一概念：任务驱动的操作手册。
 
+**Q: 应用后多久需要重新验证？**
+
+A: 建议每月验证一次。使用下面的验证脚本快速检查。
+
+**Q: 我的项目很小，需要 docs/decisions/ 吗？**
+
+A: 不需要。保留目录但不填内容即可。当有重大决策时再添加 ADR。
+
 ---
 
-## 验证清单
+## 验证脚本
 
-应用完成后，可用这份清单定期检查框架健康度：
+应用框架后，可运行以下 Python 脚本验证完整性和一致性：
 
-- [ ] 所有 `@see` 链接有效
-- [ ] L3 快照的 `verified` 日期 ≤ 3 个月
-- [ ] 权威矩阵被正确应用（无冲突文档）
-- [ ] 内容契约被遵守（各文件职责清晰）
-- [ ] CHANGELOG.md 最后更新 ≤ 1 个月
-- [ ] README.md 中命令仍可运行
+```python
+#!/usr/bin/env python3
+"""验证 Docs Framework V2 应用情况"""
+
+import os
+import re
+from pathlib import Path
+
+def check_framework_v2(project_root):
+    """检查项目是否正确应用了 docs-framework V2"""
+    
+    os.chdir(project_root)
+    issues = []
+    
+    # 1. 文件完整性检查
+    required_files = [
+        'README.md', 'AGENTS.md', 'CLAUDE.md', 'CHANGELOG.md',
+        'docs/ARCHITECTURE.md', 'docs/meta/README.md',
+        'docs/reference/README.md', 'docs/guides/README.md', 'docs/examples/README.md'
+    ]
+    
+    for f in required_files:
+        if not Path(f).exists():
+            issues.append(f"❌ 缺失文件: {f}")
+    
+    # 2. 检查 FILL 注释（应已删除）
+    for md_file in Path('.').rglob('*.md'):
+        if 'docs/history' in str(md_file):
+            continue
+        with open(md_file, 'r', encoding='utf-8', errors='ignore') as file:
+            content = file.read()
+        if '<!-- FILL:' in content:
+            count = content.count('<!-- FILL:')
+            issues.append(f"⚠️  {md_file} 中仍有 {count} 个 FILL 注释")
+    
+    # 3. 权威矩阵引用检查
+    with open('AGENTS.md', 'r', encoding='utf-8', errors='ignore') as f:
+        agents = f.read()
+    
+    if '权威矩阵' not in agents:
+        issues.append("⚠️  AGENTS.md 中缺少权威矩阵说明")
+    
+    # 4. 链接有效性检查
+    broken_links = []
+    for md_file in Path('.').rglob('*.md'):
+        if '.git' in str(md_file):
+            continue
+        with open(md_file, 'r', encoding='utf-8', errors='ignore') as f:
+            content = f.read()
+        
+        links = re.findall(r'\[([^\]]+)\]\(([^)]+)\)', content)
+        for text, link in links:
+            if link.startswith('http') or link.startswith('#'):
+                continue
+            
+            target_parts = link.split('#')[0]
+            target_path = (md_file.parent / target_parts).resolve()
+            
+            if target_parts and not target_path.exists():
+                broken_links.append(f"  {md_file} → {link}")
+    
+    if broken_links:
+        issues.append(f"❌ 发现 {len(broken_links)} 个断链:")
+        issues.extend(broken_links[:5])
+        if len(broken_links) > 5:
+            issues.append(f"  ... 还有 {len(broken_links)-5} 个")
+    
+    # 5. 框架一致性检查
+    with open('docs/meta/README.md', 'r', encoding='utf-8', errors='ignore') as f:
+        meta = f.read()
+    
+    if '内容契约' not in meta or '分级复制' not in meta:
+        issues.append("❌ docs/meta/README.md 内容不完整")
+    
+    # 6. CLAUDE.md 行数检查
+    with open('CLAUDE.md', 'r', encoding='utf-8', errors='ignore') as f:
+        claude_lines = len(f.readlines())
+    
+    if claude_lines > 15:
+        issues.append(f"⚠️  CLAUDE.md 过长 ({claude_lines} 行，应 ≤ 15 行)")
+    
+    # 输出结果
+    print("=" * 60)
+    print("Docs Framework V2 验证报告")
+    print("=" * 60)
+    
+    if not issues:
+        print("✅ 所有检查通过！框架应用正确。")
+        return True
+    else:
+        print(f"\n⚠️  发现 {len(issues)} 个问题:\n")
+        for issue in issues:
+            print(issue)
+        return False
+
+if __name__ == '__main__':
+    import sys
+    project_root = sys.argv[1] if len(sys.argv) > 1 else '.'
+    success = check_framework_v2(project_root)
+    sys.exit(0 if success else 1)
+```
+
+**使用方法**：
+
+```bash
+# 将脚本保存为 verify_framework.py
+python3 verify_framework.py /path/to/project
+
+# 或在项目目录下运行
+python3 verify_framework.py .
+```
+
+---
+
+## 应用后的日常维护
+
+### 周期性维护任务
+
+| 任务 | 频率 | 检查清单 |
+|-----|------|--------|
+| 链接有效性 | 月 | 运行验证脚本，检查 `@see` 链接是否仍有效 |
+| 权威矩阵应用 | 月 | 是否有新的文档冲突？是否遵循了权威矩阵规则？ |
+| 内容契约遵守 | 月 | 各文件是否在自己的职责范围内？有无冲突内容重复？ |
+| L3 快照验证 | 季 | `verified:YYYY-MM-DD` 的日期是否超过 3 个月？需要更新吗？ |
+| CHANGELOG.md | 每次发布 | 记录版本变更 |
+
+### 常见维护场景
+
+**场景 1：发现新坑位**
+```
+→ 更新 AGENTS.md § 已知陷阱
+→ 标注来源和解决方案
+→ 提交：git commit -m "docs: 添加已知陷阱 - [问题名称]"
+```
+
+**场景 2：API 或配置改变**
+```
+→ 更新 docs/reference/ 中的表格
+→ 检查是否有 L2/L3 复制需要同步更新
+→ 运行验证脚本确保链接仍有效
+→ 提交：git commit -m "docs: 更新 API/配置参考"
+```
+
+**场景 3：架构变更**
+```
+→ 更新 ARCHITECTURE.md（事实链最高优先级）
+→ 在 docs/decisions/ 创建新 ADR 记录决策
+→ 检查是否需要更新 AGENTS.md 或 guides/
+→ 提交：git commit -m "docs: 架构变更 - [变更说明]"
+```
 
 ---
 
