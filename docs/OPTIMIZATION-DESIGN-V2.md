@@ -325,5 +325,5 @@ V2 上线 3 个月后验证：
 
 ---
 
-**作者**: Sisyphus Agent  
+**作者**: whynusn  
 **审批**: (待 user feedback)
