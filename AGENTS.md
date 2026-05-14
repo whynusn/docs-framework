@@ -1,4 +1,5 @@
 # Docs Framework — AI 开发指南
+<!-- 状态: active | 最后验证: 2026-05-14 -->
 
 本文档面向修改此框架本身的 AI Agent。如果你是被要求**应用此框架到目标项目**，请阅读 `skills/apply/SKILL.md` 而非本文。
 

@@ -1,293 +1,203 @@
 # <!-- FILL: 项目名称 --> 开发指南
+<!-- 状态: active | 最后验证: 2026-05-14 -->
 
-本文档面向 **AI 开发者和人类维护者**，记录编码规范、架构约束和已知陷阱。
+<!-- AI 元数据（自动解析区，勿删勿改） -->
+<!--
+  schema_version: "2.0"
+  document_role: "ai_rules"
+  project_type: "application"
+  has_architecture: true
+  has_reference: true
+  has_guides: true
+  has_examples: true
+  has_decisions: true
+  has_changelog: true
+-->
 
----
-
-## 🎯 快速导航
-
-### 如果你是第一次接触此项目的 AI Agent
-
-**按这个顺序读（15-20 分钟快速上手）**：
-
-1. **本文 § 权威矩阵** — 理解冲突时信息来源的优先级
-2. **本文 § 代码风格 + § 已知陷阱** — 了解编码约束和常见坑位
-3. **本文 § AI 读取顺序** — 知道接下来该读什么
-
-然后按需查阅：
-- [ARCHITECTURE.md](./docs/ARCHITECTURE.md) — 架构分层、数据流、依赖规则
-- [docs/reference/](./docs/reference/) — 配置、API、组件速查
-- `docs/guides/` — 特定任务的操作手册
-
-### 如果你已熟悉项目
-
-只需查阅 **§ 代码风格 + § 已知陷阱** 即可。
+本文件面向 **AI 开发者和人类维护者**，记录编码规范、架构约束和已知陷阱。
 
 ---
 
-## 📚 文档维护指南
+## 🗺️ 文档地图（AI 入口索引）
 
-### 文档类型速查
+> 首次接触本项目时，按优先级顺序阅读。
 
-| 文档 | 位置 | 角色 | 何时查阅 |
-|:---|:---|:---|:---|
-| 人类入口 | `README.md` | 项目概述、快速开始 | 了解项目基础 |
-| **本文** | `AGENTS.md` | AI 规则源（唯一）、权威矩阵、内容契约 | 所有 AI 操作 |
-| 架构宪法 | `ARCHITECTURE.md` | 架构分层、数据流、依赖规则、设计陷阱 | 理解项目结构 |
-| 速查表 | `docs/reference/` | 配置、API、CLI 等纯规范内容 | 查找具体数值 |
-| 操作手册 | `docs/guides/` | 常见任务的步骤指导 | 执行特定工作流 |
-| 示例代码 | `docs/examples/` | 独立可运行的示例 | 学习最佳实践 |
-| ADR | `docs/decisions/` | 重要架构决策及背景 | 理解"为什么" |
-| 发布历史 | `CHANGELOG.md` | 版本变更记录 | 追踪功能演进 |
-| 框架规范 | `docs/meta/README.md` | 本文档体系的规范（项目无关） | 维护文档结构 |
-
-**核心原则**：每类信息只有一处存放。指向不复制。
+| 优先级 | 文件 | 用途 | 预计阅读时间 |
+|:---:|:---|:---|:---|
+| 🔴 必读 | [本文](./AGENTS.md) | 编码规范、权威矩阵、文档规则 | 5 min |
+| 🔴 必读 | [架构宪法](../docs/ARCHITECTURE.md) | 系统分层、数据流、依赖规则 | 5 min |
+| 🟡 按需 | [速查表](../docs/reference/) | API/配置/CLI 规范 | 按需 |
+| 🟡 按需 | [操作手册](../docs/guides/) | 任务驱动的步骤指导 | 按需 |
+| 🟢 选读 | [代码示例](../docs/examples/) | 最佳实践 | 按需 |
+| 🟢 选读 | [架构决策](../docs/decisions/) | 重大决策背景 | 按需 |
+| ⚪ 跳过 | [发布历史](../CHANGELOG.md) | 版本变更 | 需要时 |
+| ⚪ 跳过 | [归档文档](../docs/history/) | 已冻结内容 | 考古时 |
 
 ---
 
-## ⚖️ 权威矩阵
+## ⚖️ 权威矩阵（冲突解决）
 
-当文档内容冲突时，按此矩阵判断信息来源的优先级。
+当不同文档给出相反信息时，按以下规则判定优先级。
 
-### 维度 A：事实可靠性链（信息准确度）
-
-**当技术性内容冲突时，使用此链。**
+### 维度 A：事实可靠性链（技术事实冲突时用）
 
 ```
 源码 > ARCHITECTURE.md > reference > decisions/ADR > AGENTS.md > guides > history/
 ```
 
-**含义**：
-- 源码是终极真相（不可伪造）
-- ARCHITECTURE.md 是架构设计意图的最权威描述
-- reference 是具体数值（API 签名、配置项、CLI 参数）
-- decisions 记录"为什么"做这个决定
-- AGENTS.md 中的"已知陷阱"较 ARCHITECTURE.md 的"设计陷阱"优先级低
-- guides 中的示例可能过时，需验证
-- history/ 中的内容已归档，仅作参考
+**解读**：
+- **源码** — 终极真相，不可伪造
+- **ARCHITECTURE.md** — 架构设计意图的权威描述
+- **reference** — 具体数值（API 签名、配置项、CLI 参数）
+- **decisions** — 记录"为什么"做这个决定
+- **AGENTS.md** — 编码层面的已知陷阱
+- **guides** — 操作步骤（可能过时，需验证）
+- **history** — 已归档内容，仅作参考
 
 **实例**：
-- reference 中说函数签名是 `func(a, b)`，源码中是 `func(a, b, c)` → 信源码（源码是真相）
-- ARCHITECTURE.md 说某模块职责是 X，源码结构明显不同 → 信源码（可能架构文档过期）
+- reference 说函数签名是 `func(a, b)`，源码中是 `func(a, b, c)` → **信源码**
+- ARCHITECTURE.md 说模块职责是 X，源码结构明显不同 → **信源码**（文档可能过期）
 
-### 维度 B：操作优先级链（行为合规性）
-
-**当行为指令冲突时，使用此链。当你需要决定"做什么"时。**
+### 维度 B：操作优先级链（行为指令冲突时用）
 
 ```
 AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 ```
 
-**含义**：
-- AGENTS.md 中的编码规范和禁忌是你必须遵守的
-- guides 中的工作流步骤是推荐的做法
-- ARCHITECTURE.md 中的依赖规则约束了你的设计空间
-- decisions 中的决策是背景信息
-- reference 中的技术细节是执行手段
-- history/ 中已归档的内容不应当效仿
+**解读**：
+- **AGENTS.md** — 编码规范和禁忌（必须遵守）
+- **guides** — 推荐的工作流
+- **ARCHITECTURE.md** — 架构约束条件
+- **decisions** — 背景信息
+- **reference** — 执行手段
+- **history** — 已过期的做法
 
 **实例**：
-- AGENTS.md 说"不要修改 Config 基类的接口"，reference 中有一个修改方案 → 遵守 AGENTS.md（行为规则优先）
-- guides 中的部署步骤与 ARCHITECTURE.md 中的架构约束有矛盾 → 遵守 AGENTS.md 中关于修改流程的规则（如果有）
+- AGENTS.md 说"不要修改 Config 基类接口"，reference 中有修改方案 → **遵守 AGENTS.md**
+- 部署步骤与架构约束矛盾 → **遵守 AGENTS.md 中关于流程的规则**
 
-### 维度 C：冲突处理流程
+### 维度 C：跨维度冲突处理
 
-**如果上述两个维度都无法解决冲突**：
-
-1. **同一维度内的冲突** → 使用相应的链
-2. **跨维度冲突**（例：事实链和操作链给出相反建议）→ **询问人类，不要猜测**
-3. **缺少足够信息** → 询问人类，不要创作规则
+1. 同一维度内冲突 → 使用对应链
+2. 跨维度冲突（事实链 vs 操作链）→ **询问人类，不要猜测**
+3. 信息不足 → **询问人类，不要自行创作规则**
 
 ---
 
-## 📖 AI 读取顺序与上下文预算
+## 📋 内容契约（文件职责边界）
 
-### 首次阅读（冷启动）
+> 核心原则：**每类信息只有一个存放点**。禁止在多个文件重复描述同一事实。
 
-按以下顺序快速理解项目（目标：15-20 分钟内，消耗 < 50% 上下文预算）：
+| 文件 | ✅ 负责 | ❌ 不负责 | 应该指向 |
+|:---|:---|:---|:---|
+| **README.md** | 项目概述、快速开始、技术栈、贡献指南 | 架构说明、API 细节、编码规范 | ARCHITECTURE.md / reference / AGENTS.md |
+| **AGENTS.md** (本文) | 权威矩阵、编码规范、已知陷阱、AI 读取顺序 | 技术描述、操作步骤、代码示例 | ARCHITECTURE.md / docs/guides/ / docs/examples/ |
+| **ARCHITECTURE.md** | 分层架构、数据流、依赖规则、设计陷阱 | 编码陷阱、操作步骤、API 列表 | AGENTS.md / docs/reference/ / docs/guides/ |
+| **docs/reference/** | 配置项、API 签名、CLI 命令（纯表格） | 教程、使用说明、设计理由 | ARCHITECTURE.md / docs/guides/ |
+| **docs/guides/** | 任务步骤、命令示例、工作流 | 架构说明、完整规范、代码示例 | ARCHITECTURE.md / docs/reference/ / docs/examples/ |
+| **docs/examples/** | 独立可运行示例、最佳实践 | 大型项目源码、参考文档 | docs/reference/ / docs/guides/ |
+| **docs/decisions/** | 重大架构决策记录 (ADR) | 日常代码改动记录 | git log |
+| **CHANGELOG.md** | 版本变更、发布历史 | 操作指南、架构决策 | docs/guides/ / docs/decisions/ |
 
-**第 1 步（必读，5 分钟）**：
-- 本文 § 权威矩阵 — 理解信息优先级
-- 本文 § 代码风格 — 了解编码约束
-- 本文 § 已知陷阱 — 了解常见问题
+---
 
-**第 2 步（理解架构，5 分钟）**：
-- [ARCHITECTURE.md](./docs/ARCHITECTURE.md) § 一句话理解 — 项目的高层目标
-- [ARCHITECTURE.md](./docs/ARCHITECTURE.md) § 目录结构 — 源码如何组织
-- [ARCHITECTURE.md](./docs/ARCHITECTURE.md) § 技术栈 — 核心技术
+## 🔗 分级复制规则（SSOT vs 效率平衡）
 
-**第 3 步（准备执行，按需）**：
-- `docs/guides/` — 查找与你的任务相关的操作手册
-- `docs/reference/` — 查找具体的技术细节
+在"单一真相来源"和"AI 上下文效率"之间平衡，支持三级策略：
+
+| 级别 | 名称 | 做法 | 标注格式 | 何时使用 |
+|:---:|:---|:---|:---|:---|
+| **L1** | 零复制 | 仅放链接 | `@see path/to/file` | **默认**，所有跨文件引用 |
+| **L2** | 摘要复制 | 1-3 行关键信息 | `@summary from:path` | 快速参考（AGENTS.md 中的关键接口） |
+| **L3** | 快照复制 | 完整复制 + 验证日期 | `@snapshot from:path verified:YYYY-MM-DD` | 稳定规范（config schema），需定期验证 |
+
+**维护规则**：
+- 修改规范源时，搜索 `@summary from:` 和 `@snapshot from:`，评估是否需要更新
+- L3 快照超过 **3 个月**未验证时，重新检查源文件
+- **无关键字标注的复制视为文档错误**
+
+**AI 验证流程**：
+```
+发现 L3 快照 verified 日期 > 3 个月
+  → 阅读原始源文件
+    → 源无变更 → 更新 verified 日期
+    → 源有变更 → 更新快照内容和日期
+    → 无法验证 → 标记"待审核"，通知人类
+```
+
+---
+
+## 📖 AI 读取顺序（冷启动优化）
+
+### 首次接触项目（目标：15 分钟内）
+
+**第一步（必读，5 分钟）** — 理解规则：
+1. 权威矩阵（本文 § 权威矩阵）
+2. 内容契约（本文 § 内容契约）
+
+**第二步（理解架构，5 分钟）** — 理解结构：
+3. ARCHITECTURE.md § 一句话理解
+4. ARCHITECTURE.md § 目录结构
+5. ARCHITECTURE.md § 分层架构
+
+**第三步（执行任务，按需）** — 开始工作：
+6. `docs/guides/` — 查找相关任务的操作手册
+7. `docs/reference/` — 查找具体技术细节
 
 ### 跳过（除非任务明确需要）
 
-- ❌ `README.md` — 仅当需要了解用户视角时
-- ❌ `docs/history/` — 仅当需要理解已过期的设计
-- ❌ `docs/decisions/` — 仅当需要理解"为什么做这个决策"
-- ❌ `docs/examples/` — 仅当需要学习最佳实践
-- ❌ `docs/meta/` — 仅当需要修改文档框架规范本身
+| 可跳过 | 原因 |
+|:---|:---|
+| README.md | 仅当涉及用户文档时 |
+| docs/history/ | 仅当考古已过期设计时 |
+| docs/decisions/ | 仅当需要理解决策背景时 |
+| docs/examples/ | 仅当学习最佳实践时 |
+| docs/meta/README.md | 仅当修改文档框架规范时 |
 
-### 上下文预算提示
+---
 
-| 文档 | 优先级 | 预计大小 | 阅读时机 |
+## 🏗️ 文档位置速查
+
+| 内容类型 | 放哪里 | 格式 | 更新频率 |
 |:---|:---|:---|:---|
-| AGENTS.md (本文) | ⭐⭐⭐ | ≤ 10% | 必读（第一次） |
-| ARCHITECTURE.md | ⭐⭐⭐ | ≤ 15% | 必读（第二次） |
-| reference/ | ⭐⭐ | 按需 | 查询时加载 |
-| docs/guides/ | ⭐⭐ | 按需 | 执行任务时加载 |
-| decisions/ | ⭐ | 按需 | 仅理解背景时 |
-| docs/examples/ | ⭐ | 按需 | 学习时加载 |
-| README.md | ⭐ | 5-10% | 了解用户需求时 |
-| history/ | ☆ | 不加载 | 考古用（极少） |
-
----
-
-## 📋 文档内容契约
-
-### README.md 的内容契约
-
-**README 负责**（✅ 应该包含）：
-- 项目是什么（一句话 + 详细描述）
-- 如何快速开始（安装、最小示例、运行命令）
-- 技术栈一览（无需深度，仅枚举）
-- 贡献指南（链接到具体位置）
-- 许可、致谢、联系方式
-
-**README 不负责**（❌ 应该指向其他文件）：
-- 架构说明 → 参见 `ARCHITECTURE.md`
-- 深入的 API 文档 → 参见 `docs/reference/`
-- 编码规范和禁忌 → 参见本文（AGENTS.md）
-- 操作步骤和工作流 → 参见 `docs/guides/`
-
-### AGENTS.md (本文) 的内容契约
-
-**本文负责**（✅ 应该包含）：
-- AI 行为规则（必须/禁止/推荐，使用 MUST/MUST NOT/SHOULD）
-- 编码风格约定（命名、导入、类型注解等）
-- 已知陷阱和反模式（编码层面）
-- 权威矩阵声明（冲突解决规则）
-- AI 读取顺序指导
-- 分级复制规则说明
-
-**本文不负责**（❌ 应该指向其他文件）：
-- 任何完整的技术描述 → 指向 `@see ARCHITECTURE.md` 或 `@see docs/reference/`
-- 具体的操作步骤 → 指向 `@see docs/guides/`
-- 项目概述 → 指向 `@see README.md`
-
-**关键规则**：如果同一信息需要在 README 和 AGENTS.md 中都出现 → 提取到 ARCHITECTURE.md 或 reference，然后两处都指向它。这强制执行了"一处存放"原则。
-
----
-
-## 🔗 分级复制规则（制止文档重复）
-
-为了在「单一真相来源 SSOT」和「AI 上下文效率」之间达到平衡，框架支持三级复制策略。
-
-### 何时使用哪一级
-
-| 级别 | 名称 | 规则 | 标注方式 | 典型场景 |
-|------|------|------|----------|----------|
-| **L1** | 零复制 | 仅存放指针链接 | `@see path/to/file` | **默认**，所有跨文件引用 |
-| **L2** | 摘要复制 | 1-3 行关键签名或结论 | `@summary from:path/to/file` | AGENTS.md 中必需的快速参考；guides 中的关键接口 |
-| **L3** | 快照复制 | 完整复制，但标记验证日期 | `@snapshot from:path verified:YYYY-MM-DD` | 稳定的规范源（如 config schema），需定期验证 |
-
-### L2 摘要复制的例子
-
-❌ **错误做法**（整个描述复制过来）：
-```markdown
-## 配置字段
-
-本项目使用如下配置字段：
-- LOG_LEVEL: 日志级别（DEBUG、INFO、WARN、ERROR）
-- MAX_WORKERS: 最大工作进程数，默认值为 4
-- ...
-```
-
-✅ **正确做法**（仅关键信息，标注来源）：
-```markdown
-## 配置快速参考
-
-核心配置字段：LOG_LEVEL、MAX_WORKERS、TIMEOUT。
-
-完整列表和默认值：`@summary from:docs/reference/config.md`
-```
-
-### L3 快照复制的例子
-
-```markdown
-## 当前的 Config Schema 快照
-
-@snapshot from:src/config.py verified:2025-08-14
-
-[核心字段快速参考]
-- name: String (required)
-- timeout: Integer = 30
-- ...
-
-如果超过 3 个月后还在使用此快照，请重新验证源文件是否有变更。
-```
-
-### 维护规则
-
-**修改规范源时**：
-- 搜索 `@summary from:path` 标记，检查是否需要更新摘要
-- 搜索 `@snapshot from:path` 标记，考虑是否需要更新快照
-- 对 L3 快照，更新 `verified:` 日期
-
-**AI 验证流程**：
-- 当发现 L3 快照的 `verified:` 日期超过 3 个月 → 阅读原始源，检查是否有变更
-- 如无变更 → 更新 `verified:` 日期
-- 如有变更 → 更新快照内容和日期
-- 如无法验证 → 标记为"待审核"，通知人类
-
----
-
-## 🏗️ 文档结构与位置速查
-
-快速查找文档应该放在哪里：
-
-| 内容类型 | 位置 | 格式 | 更新频率 |
-|:---|:---|:---|:---|
-| 项目概述、快速开始 | `README.md` | 自由 | 每次大版本 |
-| 架构、分层、依赖、设计陷阱 | `ARCHITECTURE.md` | 自由 | 每次架构变更 |
-| API/CLI/配置参考 | `docs/reference/` | 纯表格/列表 | 每次新增功能 |
-| 操作指南、工作流 | `docs/guides/` | 步骤 + 命令 | 每次流程变更 |
-| 代码示例 | `docs/examples/` | 可运行代码 | 每次 API 变更 |
-| 重大决策记录 | `docs/decisions/` | ADR 模板 | 每次重大决策 |
+| 项目概述、快速开始 | `README.md` | 自由文本 | 每次大版本 |
+| 架构、分层、依赖 | `docs/ARCHITECTURE.md` | 自由文本 | 每次架构变更 |
+| API/CLI/配置参考 | `docs/reference/*.md` | 纯表格/列表 | 每次新增功能 |
+| 操作指南、工作流 | `docs/guides/*.md` | 步骤 + 命令 | 每次流程变更 |
+| 代码示例 | `docs/examples/*/` | 可运行代码 | 每次 API 变更 |
+| 重大架构决策 | `docs/decisions/NNN-*.md` | ADR 模板 | 每次重大决策 |
 | 发布变更 | `CHANGELOG.md` | 条目列表 | 每次发布 |
 | 已归档的文档 | `docs/history/` | 只读 | 不更新 |
-| 本框架的规范 | `docs/meta/README.md` | 规范 | 框架变更时 |
 
 ---
 
-## 代码变更后的文档更新
+## 📝 代码变更 → 文档更新映射
 
-当你进行代码变更时，判断是否需要同步文档：
-
-| 代码变更类型 | 需要更新文档 | 更新位置 |
+| 代码变更 | 更新哪个文档 | 原则 |
 |:---|:---|:---|
-| 新增/删除源文件 | ARCHITECTURE.md § 目录结构 | `ARCHITECTURE.md` |
-| 新增编码陷阱（反复踩坑） | 本文 § 已知陷阱 | `AGENTS.md` |
-| 新增/修改配置字段 | reference 中的配置参考 | `docs/reference/config.md` |
-| 新增/修改 API 端点 | reference 中的 API 参考 | `docs/reference/api.md` |
-| 架构分层变更 | ARCHITECTURE.md § 分层架构 + 依赖规则 | `ARCHITECTURE.md` |
-| 重大架构决策 | 新建 ADR | `docs/decisions/NNN-title.md` |
-| 新增工作流/操作流程 | 新建 guide | `docs/guides/topic.md` |
-| 发布版本 | 更新 CHANGELOG | `CHANGELOG.md` |
-| 完成复杂修复 | 考虑写入 ADR 或 history | `docs/decisions/` 或 `docs/history/` |
+| 新增/删除源文件 | ARCHITECTURE.md § 目录结构 | 事实→宪法 |
+| 新增/修改配置字段 | docs/reference/config.md | 事实→速查表 |
+| 新增/修改 API 端点 | docs/reference/api.md | 事实→速查表 |
+| 发现编码实践陷阱 | 本文 § 已知陷阱 | 规则→AI 规则源 |
+| 发现架构设计陷阱 | ARCHITECTURE.md § 已知陷阱 | 事实→宪法 |
+| 架构分层变更 | ARCHITECTURE.md § 分层/依赖 | 事实→宪法 |
+| 重大架构决策 | docs/decisions/ 新建 ADR | 决策→ADR |
+| 新增工作流 | docs/guides/ 新建指南 | 流程→guide |
+| 发布版本 | CHANGELOG.md | 事件→历史 |
 
-### 验证清单（提交前）
+---
 
-提交任何文档或代码变更前，检查清单：
+## ✅ 提交前检查清单
 
-- [ ] `ARCHITECTURE.md` 目录结构与源码目录一致（若修改了文件结构）
-- [ ] `docs/reference/` 中的表格与代码一致（若修改了 API 或配置）
-- [ ] 本文 § 已知陷阱 与 `ARCHITECTURE.md` § 已知陷阱 无内容重叠
-- [ ] 所有内部链接有效（用相对路径）
-- [ ] 所有 `@see`、`@summary from:`、`@snapshot from:` 标记指向有效位置
-- [ ] 没有在多个地方重复描述同一个事实（除了 L2/L3 复制规则允许的情形）
-- [ ] 新增 ADR 已编号并添加到 `docs/decisions/README.md` 索引
-- [ ] `CHANGELOG.md` 已更新（若涉及用户可见的变更）
+- [ ] `ARCHITECTURE.md` 目录结构与源码实际目录一致
+- [ ] `docs/reference/` 表格与代码一致（若修改了 API 或配置）
+- [ ] AGENTS.md § 已知陷阱 与 ARCHITECTURE.md § 已知陷阱 **无内容重叠**
+- [ ] 所有内部链接有效（相对路径）
+- [ ] 所有 `@see` / `@summary from:` / `@snapshot from:` 标记指向有效位置
+- [ ] 未在多处重复描述同一事实（除 L2/L3 复制规则允许外）
+- [ ] 新增 ADR 已编号并添加到 docs/decisions/README.md 索引
+- [ ] CHANGELOG.md 已更新（若涉及用户可见变更）
+- [ ] CLAUDE.md ≤ 15 行，无项目文档内容
 
 ---
 
@@ -307,9 +217,9 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 
 ## 2. 已知陷阱
 
-> **编码实践类陷阱**写在此处。架构设计类陷阱写在 `ARCHITECTURE.md` § 已知陷阱。
+> **编码实践类陷阱**写在此处。架构设计类陷阱写在 ARCHITECTURE.md § 已知陷阱。
 
-<!-- FILL: 项目特定的已知问题和解决方案。每条包含：问题、原因、正确做法、历史记录。 -->
+<!-- FILL: 项目特定的已知问题和解决方案。每条：问题 → 原因 → 正确做法 → 历史记录 -->
 
 ---
 

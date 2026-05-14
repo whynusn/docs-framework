@@ -1,4 +1,5 @@
 # 更新日志
+<!-- 状态: active | 最后验证: 2026-05-14 -->
 
 本文档记录项目所有版本的变更。遵循 [Semantic Versioning](https://semver.org/)。
 
