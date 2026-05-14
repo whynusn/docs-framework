@@ -52,6 +52,6 @@ docs-framework/
 - [ ] `template/` 下的文件是否仍保持项目无关？
 - [ ] `skills/apply/SKILL.md` 是否仍能正确指导应用流程？（如模板结构变更，需同步更新）
 - [ ] 所有交叉引用链接有效？（特别注意 `../docs/` vs `./docs/` 的区别）
-- [ ] 框架根目录的文档是否与 `template/` 中的规则一致？（吃自己的狗粮）
+- [ ] 框架根目录的文档是否与 `template/` 中的规则一致？（自我验证）
 - [ ] 新引入的规则/规范是否已在 `template/docs/meta/README.md` 中定义？
 - [ ] `scripts/` 目录中有无需要同步到 `template/scripts/` 的变更？

@@ -126,7 +126,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 
 ---
 
-## 🔗 分级复制规则（SSOT vs 效率平衡）
+## 🔗 分级复制规则（单一真相来源 vs 效率平衡）
 
 > 详细使用说明见 `AGENTS.md` § 分级复制规则。本文提供标准定义。
 
@@ -185,7 +185,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 
 ---
 
-## 🛡️ 防腐检查清单（定期运行）
+## 🛡️ 文档健康检查清单（定期运行）
 
 每个季度检查一次：
 

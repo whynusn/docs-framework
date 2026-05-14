@@ -101,7 +101,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 
 ---
 
-## 🔗 分级复制规则（SSOT vs 效率平衡）
+## 🔗 分级复制规则（单一真相来源 vs 效率平衡）
 
 在"单一真相来源"和"AI 上下文效率"之间平衡，支持三级策略：
 
