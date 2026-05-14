@@ -29,7 +29,7 @@
 
 ```
 维度一：事实可靠性链（信息准确度优先）
-源码 > ARCHITECTURE.md > reference > decisions/ADR > AGENTS.md > guides > history
+源码 > ARCHITECTURE.md > reference > decisions > AGENTS.md > guides > history
 
 维度二：操作优先级链（行为合规优先）
 AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history
@@ -161,7 +161,7 @@ docs/
 │  └─ README.md
 │
 ├─ history/               # 📂 已归档内容（冻结）
-│  ├─ superseded-decisions/  # 被推翻的 ADR
+│  ├─ superseded-decisions/  # 被推翻的架构决策
 │  └─ old-versions/          # 旧版本文档
 │
 ├─ CHANGELOG.md           # 📅 发布历史（新增）
@@ -177,9 +177,9 @@ docs/
 | `skills/` → `guides/` | 消除与 AI agent「skills」的名称冲突，更符合人类理解 |
 | 新增 `examples/` | 示例是独立类型，应有专属位置，不混入 guides 或 reference |
 | 新增 `CHANGELOG.md` | 发布历史是每个项目的刚需，应该明确位置 |
-| 新增 `proposals/` | RFC/提案与已决策的 ADR 需要分离（生命周期不同） |
+| 新增 `proposals/` | RFC/提案与已决策的架构决策需要分离（生命周期不同） |
 | `reference/` 子目录化 | 防止 reference 退化为垃圾桶目录，明确各类参考的位置 |
-| `decisions/` 与 `history/` 明确边界 | 被 superseded 的 ADR 移到 history/superseded-decisions/ |
+| `decisions/` 与 `history/` 明确边界 | 被 superseded 的架构决策移到 history/superseded-decisions/ |
 
 **影响**: 项目规模增加时文档体系能够线性扩展，不会变成"大杂烩"
 

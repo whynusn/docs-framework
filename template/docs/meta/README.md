@@ -48,7 +48,7 @@ project/
 │   │   └── README.md            ← 索引
 │   ├── examples/                ← [代码示例] 独立可运行的示例
 │   │   └── README.md            ← 索引
-│   ├── decisions/               ← [ADR] 架构决策记录（按编号索引）
+│   ├── decisions/               ← [决策] 架构决策记录（按编号索引）
 │   │   └── README.md            ← 索引
 │   ├── history/                 ← [归档] 历史文档（冻结，不新增）
 │   │   └── .gitkeep
@@ -88,7 +88,7 @@ project/
 **用途**：技术事实冲突（"这个参数叫什么"、"这个模块负责什么"）
 
 ```
-源码 > ARCHITECTURE.md > reference > decisions/ADR > AGENTS.md > guides > history/
+源码 > ARCHITECTURE.md > reference > decisions > AGENTS.md > guides > history/
 ```
 
 ### 维度 B：操作优先级链
@@ -119,7 +119,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 | `docs/reference/` | 配置项、API 签名、CLI 命令（纯表格） | 教程、使用说明、设计理由 | ARCHITECTURE.md / guides |
 | `docs/guides/` | 任务步骤、命令示例、工作流 | 架构说明、完整规范、代码示例 | ARCHITECTURE.md / reference / examples |
 | `docs/examples/` | 独立可运行示例、最佳实践 | 大型项目源码、参考文档 | reference / guides |
-| `docs/decisions/` | 重大架构决策记录 (ADR) | 日常代码改动记录 | git log |
+| `docs/decisions/` | 重大架构决策记录 | 日常代码改动记录 | git log |
 | `CHANGELOG.md` | 版本变更、发布历史 | 操作指南、架构决策 | guides / decisions |
 
 **关键规则**：同一信息出现在多处 → 提取到权威源，其余位置用 `@see` 引用。
@@ -155,7 +155,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 | 编码实践陷阱 | `AGENTS.md` § 已知陷阱 | 🟡 中 | 规则→AI 规则源 |
 | 架构设计陷阱 | `ARCHITECTURE.md` § 已知陷阱 | 🟡 中 | 事实→宪法 |
 | 架构分层变更 | `ARCHITECTURE.md` § 分层/依赖 | 🔴 高 | 事实→宪法 |
-| 重大架构决策 | `decisions/` 新建 ADR | 🟡 中 | 决策→ADR |
+| 重大架构决策 | `decisions/` 新建架构决策记录 | 🟡 中 | 决策→决策记录 |
 | 新增工作流 | `guides/` 新建指南 | 🟡 中 | 流程→guide |
 | 发布版本 | `CHANGELOG.md` | 🟡 中 | 事件→历史 |
 
@@ -167,7 +167,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 - [ ] 所有内部链接有效（相对路径）
 - [ ] 所有 `@see` / `@summary from:` / `@snapshot from:` 指向有效位置
 - [ ] 未在多处重复描述同一事实（除 L2/L3 复制规则允许外）
-- [ ] 新增 ADR 已编号并添加到 `decisions/README.md` 索引
+- [ ] 新增架构决策记录已编号并添加到 `decisions/README.md` 索引
 - [ ] `CHANGELOG.md` 已更新（若涉及用户可见变更）
 
 ---

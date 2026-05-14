@@ -42,7 +42,7 @@
 ### 维度 A：事实可靠性链（技术事实冲突时用）
 
 ```
-源码 > ARCHITECTURE.md > reference > decisions/ADR > AGENTS.md > guides > history/
+源码 > ARCHITECTURE.md > reference > decisions/ > AGENTS.md > guides > history/
 ```
 
 **解读**：
@@ -96,7 +96,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 | **docs/reference/** | 配置项、API 签名、CLI 命令（纯表格） | 教程、使用说明、设计理由 | ARCHITECTURE.md / docs/guides/ |
 | **docs/guides/** | 任务步骤、命令示例、工作流 | 架构说明、完整规范、代码示例 | ARCHITECTURE.md / docs/reference/ / docs/examples/ |
 | **docs/examples/** | 独立可运行示例、最佳实践 | 大型项目源码、参考文档 | docs/reference/ / docs/guides/ |
-| **docs/decisions/** | 重大架构决策记录 (ADR) | 日常代码改动记录 | git log |
+| **docs/decisions/** | 重大架构决策记录 | 日常代码改动记录 | git log |
 | **CHANGELOG.md** | 版本变更、发布历史 | 操作指南、架构决策 | docs/guides/ / docs/decisions/ |
 
 ---
@@ -165,7 +165,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 | API/CLI/配置参考 | `docs/reference/*.md` | 纯表格/列表 | 每次新增功能 |
 | 操作指南、工作流 | `docs/guides/*.md` | 步骤 + 命令 | 每次流程变更 |
 | 代码示例 | `docs/examples/*/` | 可运行代码 | 每次 API 变更 |
-| 重大架构决策 | `docs/decisions/NNN-*.md` | ADR 模板 | 每次重大决策 |
+| 重大架构决策 | `docs/decisions/NNN-*.md` | 架构决策模板 | 每次重大决策 |
 | 发布变更 | `CHANGELOG.md` | 条目列表 | 每次发布 |
 | 已归档的文档 | `docs/history/` | 只读 | 不更新 |
 
@@ -181,7 +181,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 | 发现编码实践陷阱 | 本文 § 已知陷阱 | 规则→AI 规则源 |
 | 发现架构设计陷阱 | ARCHITECTURE.md § 已知陷阱 | 事实→宪法 |
 | 架构分层变更 | ARCHITECTURE.md § 分层/依赖 | 事实→宪法 |
-| 重大架构决策 | docs/decisions/ 新建 ADR | 决策→ADR |
+| 重大架构决策 | docs/decisions/ 新建架构决策记录 | 决策→决策记录 |
 | 新增工作流 | docs/guides/ 新建指南 | 流程→guide |
 | 发布版本 | CHANGELOG.md | 事件→历史 |
 
@@ -195,7 +195,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 - [ ] 所有内部链接有效（相对路径）
 - [ ] 所有 `@see` / `@summary from:` / `@snapshot from:` 标记指向有效位置
 - [ ] 未在多处重复描述同一事实（除 L2/L3 复制规则允许外）
-- [ ] 新增 ADR 已编号并添加到 docs/decisions/README.md 索引
+- [ ] 新增架构决策记录已编号并添加到 docs/decisions/README.md 索引
 - [ ] CHANGELOG.md 已更新（若涉及用户可见变更）
 
 ---
@@ -209,7 +209,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 | **"项目概览"** | 阅读 README.md 摘要 + ARCHITECTURE.md 一句话理解，汇总输出 |
 | **"同步文档"** | 按"代码变更 → 文档更新映射"表逐项检查，更新受影响文件 |
 | **"检查文档"** | 运行 `scripts/verify-framework.sh`，汇总结果 |
-| **"生成 ADR"** | 在 `docs/decisions/` 创建编号 ADR，模板：背景→选项→决策→影响 |
+| **"记录决策"** | 在 `docs/decisions/` 创建架构决策记录，模板：背景→选项→决策→影响 |
 | **"更新 CHANGELOG"** | 检查最近 git 提交，在 CHANGELOG.md 追加版本条目 |
 
 ---

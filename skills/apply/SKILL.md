@@ -67,7 +67,7 @@ ls /path/to/target-project/
 | 🟡 推荐 | `docs/reference/*` | 创建 `config.md`、`api.md` 等，填充具体规范表格 | 按需 |
 | 🟢 可选 | `docs/guides/` | 新增操作手册（如 `setup.md`、`deployment.md`） | 按需 |
 | 🟢 可选 | `docs/examples/` | 新增代码示例 | 按需 |
-| ⚪ 跳过 | `docs/decisions/` | 后续添加重大架构决策 (ADR) | — |
+| ⚪ 跳过 | `docs/decisions/` | 后续添加重大架构决策记录 | — |
 | ⚪ 跳过 | `CHANGELOG.md` | 初始为空，首次发布时填充 | — |
 | 🔒 勿动 | `docs/meta/README.md` | **保持不变**（框架核心规范，项目无关） | — |
 
@@ -87,7 +87,7 @@ ls /path/to/target-project/
 | 配置说明 | `docs/reference/config.md` | 转换为表格格式 |
 | 部署指南 | `docs/guides/deployment.md` | 直接迁移，调整格式 |
 | 教程/示例 | `docs/examples/` | 提取为独立可运行示例 |
-| 设计决策 | `docs/decisions/` | 转换为 ADR 格式 |
+| 设计决策 | `docs/decisions/` | 转换为架构决策记录格式 |
 | 过期文档 | `docs/history/` | 移至历史目录（冻结） |
 
 ### 第 5 步：验证（2 分钟）
@@ -130,7 +130,7 @@ git commit -m "docs: 初始化 docs-framework V2 文档体系
 | **"项目概览"** | 汇总 README + ARCHITECTURE 的核心内容 |
 | **"同步文档"** | 检查代码变更，同步更新受影响的文档 |
 | **"检查文档"** | 运行 `scripts/verify-framework.sh` 验证完整性 |
-| **"生成 ADR"** | 引导创建新的架构决策记录 |
+| **"记录决策"** | 引导创建新的架构决策记录 |
 | **"更新 CHANGELOG"** | 根据近期变更补充发布历史 |
 
 ---
@@ -240,7 +240,7 @@ A: 不需要。保留目录但不填内容即可。
 **场景 3：架构变更**
 ```
 → 更新 ARCHITECTURE.md（事实链最高优先级）
-→ 在 docs/decisions/ 创建新 ADR 记录决策
+→ 在 docs/decisions/ 创建新架构决策记录
 → 检查是否需要更新 AGENTS.md 或 docs/guides/
 → 提交：git commit -m "docs: 架构变更 - [变更说明]"
 ```

@@ -76,7 +76,7 @@ docs-framework/               ← 框架本体（这就是咱俩现在在的仓�
 │       ├── reference/        → 配置/API/CLI 速查
 │       ├── guides/           → 操作手册和工作流
 │       ├── examples/         → 代码示例
-│       ├── decisions/        → 架构决策记录 (ADR)
+│       ├── decisions/        → 架构决策记录
 │       ├── history/          → 归档文档（冻结）
 │       └── meta/README.md    → 文档体系规范（框架核心）
 │
@@ -203,7 +203,7 @@ AGENTS.md 中明确指导 AI 首次进入项目的阅读路径，节省冷启动
 | `docs/reference/*` | 速查表 | 项目填充 API/配置/CLI 参考 |
 | `docs/guides/` | 操作手册 | 项目新增工作流指南 |
 | `docs/examples/` | 代码示例 | 项目新增示例代码 |
-| `docs/decisions/` | ADR | 项目新增重大决策 |
+| `docs/decisions/` | 架构决策记录 | 项目新增重大决策 |
 | `docs/meta/README.md` | 文档规范 | 无需修改（通用框架） |
 
 ---

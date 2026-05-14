@@ -32,7 +32,7 @@
 | 📊 | **快速参考** | [docs/reference/](./docs/reference/) | 所有人 | API、配置、CLI 速查表 |
 | 📘 | **操作手册** | [docs/guides/](./docs/guides/) | 新贡献者 | 分步任务指导 |
 | 💡 | **代码示例** | [docs/examples/](./docs/examples/) | 学习者 | 独立可运行示例 |
-| 📋 | **架构决策** | [docs/decisions/](./docs/decisions/) | 维护者 | ADR 决策记录 |
+| 📋 | **架构决策** | [docs/decisions/](./docs/decisions/) | 维护者 | 架构决策记录 |
 | 📅 | **发布历史** | [CHANGELOG.md](./CHANGELOG.md) | 用户 | 版本变更日志 |
 | 🔍 | **文档规范** | [docs/meta/README.md](./docs/meta/README.md) | 文档维护者 | 体系规范（项目无关） |
 
@@ -74,7 +74,7 @@ cd <project-name>
 | **"项目概览"** | 汇总 README + ARCHITECTURE 的核心内容 |
 | **"同步文档"** | 检查代码变更，同步更新受影响的文档 |
 | **"检查文档"** | 运行 `scripts/verify-framework.sh` 验证完整性 |
-| **"生成 ADR"** | 引导创建新的架构决策记录 |
+| **"记录决策"** | 引导创建新的架构决策记录 |
 | **"更新 CHANGELOG"** | 根据近期变更补充发布历史 |
 
 ---
