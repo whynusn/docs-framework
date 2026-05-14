@@ -40,9 +40,6 @@ cp -r /path/to/docs-framework/template/* /path/to/your-project/
 ```bash
 # 运行验证脚本
 bash scripts/verify-framework.sh /path/to/your-project
-
-# 或使用 Python 详细验证
-python3 skills/apply/verify_framework.py /path/to/your-project
 ```
 
 ### 学习资源
@@ -86,9 +83,11 @@ docs-framework/               ← 框架本体（这就是咱俩现在在的仓�
 ├── docs/
 │   └── OPTIMIZATION-DESIGN-V2.md  ← V2 优化设计文档
 │
+├── scripts/
+│   └── verify-framework.sh    → 框架完整性验证脚本
+│
 └── skills/
-    ├── apply/SKILL.md        → 指导 AI 应用此框架
-    └── apply/verify_framework.py → 验证框架是否正确应用
+    └── apply/SKILL.md        → 指导 AI 应用此框架
 ```
 
 **关键点**：
