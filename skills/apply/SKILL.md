@@ -38,10 +38,10 @@ cp -r /path/to/docs-framework/template/* /path/to/target-project/
 
 # 确认复制结果
 ls /path/to/target-project/
-# 应看到: README.md  AGENTS.md  CLAUDE.md  CHANGELOG.md  docs/  skills/ (deprecated, use guides/)
+# 应看到: README.md  AGENTS.md  CLAUDE.md  CHANGELOG.md  docs/
 ```
 
-> **注意**：`skills/` 目录已被 `guides/` 替代（V2 改进）。删除旧的 `skills/` 目录。
+> **注意**：`skills/` 目录已被 `docs/guides/` 替代（V2 改进）。如果目标项目已有旧版 `skills/` 操作手册，应迁移到 `docs/guides/`；不要在新模板中创建 `skills/`。
 
 ### 第 3 步：填充项目特定内容
 
@@ -98,6 +98,7 @@ ls /path/to/target-project/
 - [ ] `CHANGELOG.md` 存在（可为空）
 - [ ] `docs/ARCHITECTURE.md` 存在且填充完成
 - [ ] `docs/meta/README.md` 存在且**未修改**（校验内容完整性）
+- [ ] 不存在由框架创建的根级 `skills/` 目录；旧文档已迁移到 `docs/guides/`
 
 **内容验证**：
 - [ ] `README.md` 中的安装/运行命令实际可执行
@@ -213,7 +214,7 @@ A: 重大架构决策时（选技术栈、改分层、重构模块等）。日�
 
 **Q: guides/ 和 skills/ 有什么区别？**
 
-A: V2 中 `skills/` 被重命名为 `guides/`（解决名称冲突）。它们是同一概念：任务驱动的操作手册。
+A: V2 中根级 `skills/` 操作手册被迁移到 `docs/guides/`（解决与 AI Agent skills 的名称冲突）。它们是同一概念：任务驱动的操作手册。
 
 **Q: 应用后多久需要重新验证？**
 
@@ -253,6 +254,9 @@ def check_framework_v2(project_root):
     for f in required_files:
         if not Path(f).exists():
             issues.append(f"❌ 缺失文件: {f}")
+
+    if Path('skills').exists():
+        issues.append("⚠️  发现根级 skills/ 目录；V2 操作手册应迁移到 docs/guides/")
     
     # 2. 检查 FILL 注释（应已删除）
     for md_file in Path('.').rglob('*.md'):
@@ -376,7 +380,7 @@ python3 verify_framework.py .
 ```
 → 更新 ARCHITECTURE.md（事实链最高优先级）
 → 在 docs/decisions/ 创建新 ADR 记录决策
-→ 检查是否需要更新 AGENTS.md 或 guides/
+→ 检查是否需要更新 AGENTS.md 或 docs/guides/
 → 提交：git commit -m "docs: 架构变更 - [变更说明]"
 ```
 

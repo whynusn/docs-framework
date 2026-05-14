@@ -17,7 +17,7 @@
 然后按需查阅：
 - [ARCHITECTURE.md](./docs/ARCHITECTURE.md) — 架构分层、数据流、依赖规则
 - [docs/reference/](./docs/reference/) — 配置、API、组件速查
-- `guides/` — 特定任务的操作手册
+- `docs/guides/` — 特定任务的操作手册
 
 ### 如果你已熟悉项目
 
@@ -35,8 +35,8 @@
 | **本文** | `AGENTS.md` | AI 规则源（唯一）、权威矩阵、内容契约 | 所有 AI 操作 |
 | 架构宪法 | `ARCHITECTURE.md` | 架构分层、数据流、依赖规则、设计陷阱 | 理解项目结构 |
 | 速查表 | `docs/reference/` | 配置、API、CLI 等纯规范内容 | 查找具体数值 |
-| 操作手册 | `guides/` | 常见任务的步骤指导 | 执行特定工作流 |
-| 示例代码 | `examples/` | 独立可运行的示例 | 学习最佳实践 |
+| 操作手册 | `docs/guides/` | 常见任务的步骤指导 | 执行特定工作流 |
+| 示例代码 | `docs/examples/` | 独立可运行的示例 | 学习最佳实践 |
 | ADR | `docs/decisions/` | 重要架构决策及背景 | 理解"为什么" |
 | 发布历史 | `CHANGELOG.md` | 版本变更记录 | 追踪功能演进 |
 | 框架规范 | `docs/meta/README.md` | 本文档体系的规范（项目无关） | 维护文档结构 |
@@ -117,7 +117,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 - [ARCHITECTURE.md](./docs/ARCHITECTURE.md) § 技术栈 — 核心技术
 
 **第 3 步（准备执行，按需）**：
-- `guides/` — 查找与你的任务相关的操作手册
+- `docs/guides/` — 查找与你的任务相关的操作手册
 - `docs/reference/` — 查找具体的技术细节
 
 ### 跳过（除非任务明确需要）
@@ -125,7 +125,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 - ❌ `README.md` — 仅当需要了解用户视角时
 - ❌ `docs/history/` — 仅当需要理解已过期的设计
 - ❌ `docs/decisions/` — 仅当需要理解"为什么做这个决策"
-- ❌ `examples/` — 仅当需要学习最佳实践
+- ❌ `docs/examples/` — 仅当需要学习最佳实践
 - ❌ `docs/meta/` — 仅当需要修改文档框架规范本身
 
 ### 上下文预算提示
@@ -135,9 +135,9 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 | AGENTS.md (本文) | ⭐⭐⭐ | ≤ 10% | 必读（第一次） |
 | ARCHITECTURE.md | ⭐⭐⭐ | ≤ 15% | 必读（第二次） |
 | reference/ | ⭐⭐ | 按需 | 查询时加载 |
-| guides/ | ⭐⭐ | 按需 | 执行任务时加载 |
+| docs/guides/ | ⭐⭐ | 按需 | 执行任务时加载 |
 | decisions/ | ⭐ | 按需 | 仅理解背景时 |
-| examples/ | ⭐ | 按需 | 学习时加载 |
+| docs/examples/ | ⭐ | 按需 | 学习时加载 |
 | README.md | ⭐ | 5-10% | 了解用户需求时 |
 | history/ | ☆ | 不加载 | 考古用（极少） |
 
@@ -158,7 +158,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 - 架构说明 → 参见 `ARCHITECTURE.md`
 - 深入的 API 文档 → 参见 `docs/reference/`
 - 编码规范和禁忌 → 参见本文（AGENTS.md）
-- 操作步骤和工作流 → 参见 `guides/`
+- 操作步骤和工作流 → 参见 `docs/guides/`
 
 ### AGENTS.md (本文) 的内容契约
 
@@ -172,7 +172,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 
 **本文不负责**（❌ 应该指向其他文件）：
 - 任何完整的技术描述 → 指向 `@see ARCHITECTURE.md` 或 `@see docs/reference/`
-- 具体的操作步骤 → 指向 `@see guides/`
+- 具体的操作步骤 → 指向 `@see docs/guides/`
 - 项目概述 → 指向 `@see README.md`
 
 **关键规则**：如果同一信息需要在 README 和 AGENTS.md 中都出现 → 提取到 ARCHITECTURE.md 或 reference，然后两处都指向它。这强制执行了"一处存放"原则。
@@ -251,8 +251,8 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 | 项目概述、快速开始 | `README.md` | 自由 | 每次大版本 |
 | 架构、分层、依赖、设计陷阱 | `ARCHITECTURE.md` | 自由 | 每次架构变更 |
 | API/CLI/配置参考 | `docs/reference/` | 纯表格/列表 | 每次新增功能 |
-| 操作指南、工作流 | `guides/` | 步骤 + 命令 | 每次流程变更 |
-| 代码示例 | `examples/` | 可运行代码 | 每次 API 变更 |
+| 操作指南、工作流 | `docs/guides/` | 步骤 + 命令 | 每次流程变更 |
+| 代码示例 | `docs/examples/` | 可运行代码 | 每次 API 变更 |
 | 重大决策记录 | `docs/decisions/` | ADR 模板 | 每次重大决策 |
 | 发布变更 | `CHANGELOG.md` | 条目列表 | 每次发布 |
 | 已归档的文档 | `docs/history/` | 只读 | 不更新 |
@@ -272,7 +272,7 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 | 新增/修改 API 端点 | reference 中的 API 参考 | `docs/reference/api.md` |
 | 架构分层变更 | ARCHITECTURE.md § 分层架构 + 依赖规则 | `ARCHITECTURE.md` |
 | 重大架构决策 | 新建 ADR | `docs/decisions/NNN-title.md` |
-| 新增工作流/操作流程 | 新建 guide | `guides/topic.md` |
+| 新增工作流/操作流程 | 新建 guide | `docs/guides/topic.md` |
 | 发布版本 | 更新 CHANGELOG | `CHANGELOG.md` |
 | 完成复杂修复 | 考虑写入 ADR 或 history | `docs/decisions/` 或 `docs/history/` |
 

@@ -18,6 +18,7 @@ docs-framework/               ← 框架本体（这就是咱俩现在在的仓�
 ├── README.md                 ← 框架的说明书（你在看这个）
 ├── AGENTS.md                 ← 改框架的 AI 规则
 ├── CLAUDE.md                 ← 给 Claude 的入口指针
+├── MIGRATION.md              ← V1 → V2 升级指南
 │
 ├── template/                 ← 📦 核心产出：要复制到目标项目的内容
 │   ├── README.md             → 变成你的项目 README
@@ -151,6 +152,7 @@ cp -r template/* /path/to/your-project/
 |:---|:---|:---|
 | `README.md` | 框架说明书 | 使用/改进框架的人 |
 | `AGENTS.md` | 改框架的 AI 规则 | 改进框架的 AI |
+| `MIGRATION.md` | V1 → V2 升级指南 | 从旧版迁移的使用者 |
 | `docs/OPTIMIZATION-DESIGN-V2.md` | 详细的优化设计 | 审阅者 |
 | `template/` | 框架产出（模具） | 应用框架的项目 |
 | `skills/apply/SKILL.md` | 应用框架的操作指南 | AI Agent |
@@ -193,6 +195,7 @@ cp -r template/* /path/to/your-project/
 ├── README.md                                  ← 你在读这个
 ├── AGENTS.md                                  ← 改框架的 AI 规则
 ├── CLAUDE.md                                  ← Claude 入口（薄指针）
+├── MIGRATION.md                               ← V1 → V2 升级指南
 ├── docs/
 │   └── OPTIMIZATION-DESIGN-V2.md              ← V2 优化设计文档
 ├── template/                                  ← 📦 框架产出（要复制到项目的内容）
@@ -211,7 +214,7 @@ cp -r template/* /path/to/your-project/
 │       ├── decisions/
 │       │   └── README.md
 │       ├── history/
-│       │   └── README.md
+│       │   └── .gitkeep
 │       └── meta/
 │           └── README.md
 └── skills/
@@ -235,7 +238,7 @@ cp -r template/* /path/to/your-project/
 
 ### V1 的项目怎么升级到 V2？
 
-参见根目录的 `MIGRATION.md`（待补充）。简要：
+参见根目录的 `MIGRATION.md`。简要：
 1. 更新 `AGENTS.md` 和 `docs/meta/README.md`
 2. 将 `skills/` 重命名为 `guides/`
 3. 新增 `examples/` 目录

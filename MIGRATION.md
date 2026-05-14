@@ -58,7 +58,6 @@ docs/
 ├── README.md                      # 顶层导航
 ├── meta/
 │   └── README.md                  # 规范体系（新增）
-├── CHANGELOG.md                   # 发布历史（新增）
 ├── guides/                        # 操作指南（从 skills/ 提升）
 │   └── README.md                  # 索引（新增）
 ├── examples/                      # 代码示例（新增）
@@ -67,6 +66,8 @@ docs/
 │   └── README.md                  # 速查索引（新增）
 ├── architecture.md
 └── ...
+
+CHANGELOG.md                       # 根目录发布历史（新增）
 
 skills/                           # 仅保留 Skills 本身
 ├── skill-1/SKILL.md
@@ -83,7 +84,7 @@ cp -r template/docs/* docs/
 
 # 或手动创建关键文件
 touch docs/meta/README.md
-touch docs/CHANGELOG.md
+touch CHANGELOG.md
 touch docs/guides/README.md
 touch docs/examples/README.md
 touch docs/reference/README.md
@@ -233,7 +234,7 @@ mkdir -p docs/examples/{basic,advanced,patterns}
 ```markdown
 # 项目名称
 
-**Version: 2.0** | [发布历史](./docs/CHANGELOG.md) | [规范体系](./docs/meta/README.md)
+**Version: 2.0** | [发布历史](./CHANGELOG.md) | [规范体系](./docs/meta/README.md)
 
 ## 快速开始
 
@@ -313,9 +314,9 @@ grep -r "$(head -20 docs/ARCHITECTURE.md | tail -10)" docs/ --include="*.md" \
   | grep -v "docs/ARCHITECTURE.md" | wc -l
 # 理想值：0 行（应该用超链接，不复制）
 
-# 检查：L2 文件（guides/）在 AGENTS.md 中是否标注来源
-grep -c "guides/" docs/AGENTS.md
-grep -c "来自\|source\|见\|link" docs/AGENTS.md | grep -A1 guides
+# 检查：L2 文件（docs/guides/）在 AGENTS.md 中是否标注来源
+grep -c "docs/guides/" AGENTS.md
+grep -c "来自\|source\|见\|link" AGENTS.md | grep -A1 guides
 # 理想值：每个 guides/ 引用都有标注
 ```
 
@@ -368,7 +369,7 @@ grep -c "来自\|source\|见\|link" docs/AGENTS.md | grep -A1 guides
 git commit -m "docs: V1 → V2 迁移完成
 
 - 新增 docs/meta/README.md：规范体系
-- 新增 docs/CHANGELOG.md：发布历史
+- 新增 CHANGELOG.md：发布历史
 - 新增 docs/guides/、docs/examples/：索引化目录
 - 更新 AGENTS.md：权威矩阵、分级复制规则
 - 更新 README.md：V2 导航和改进说明

@@ -28,10 +28,10 @@
 
 ```
 维度一：事实可靠性链（信息准确度优先）
-源码 > ARCHITECTURE.md > reference > decisions/ADR > AGENTS.md > skills > history
+源码 > ARCHITECTURE.md > reference > decisions/ADR > AGENTS.md > guides > history
 
 维度二：操作优先级链（行为合规优先）
-AGENTS.md > skills > ARCHITECTURE.md > decisions > reference > history
+AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history
 
 冲突处理：
 - 技术性信息冲突 → 使用事实可靠性链
@@ -219,9 +219,9 @@ docs/
 **文件操作**：
 
 6. **重构 template/docs/** 目录结构
-   - 删除 `skills/.gitkeep`，改为顶层
+   - 删除旧版 `skills/.gitkeep`，统一改用 `docs/guides/`
    - 新增 `guides/`、`examples/`、`proposals/` 目录
-   - 新增 `CHANGELOG.md`
+   - 新增根级 `CHANGELOG.md`
    - 更新 `decisions/README.md`
    - 更新 `reference/README.md`
 
