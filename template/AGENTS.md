@@ -200,6 +200,20 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 
 ---
 
+## 💬 用户快捷操作指令
+
+当用户说出以下关键词时，AI 应自动执行对应操作：
+
+| 用户说 | AI 执行 |
+|:---|:---|
+| **"项目概览"** | 阅读 README.md 摘要 + ARCHITECTURE.md 一句话理解，汇总输出 |
+| **"同步文档"** | 按"代码变更 → 文档更新映射"表逐项检查，更新受影响文件 |
+| **"检查文档"** | 运行 `scripts/verify-framework.sh`，汇总结果 |
+| **"生成 ADR"** | 在 `docs/decisions/` 创建编号 ADR，模板：背景→选项→决策→影响 |
+| **"更新 CHANGELOG"** | 检查最近 git 提交，在 CHANGELOG.md 追加版本条目 |
+
+---
+
 ## 1. 代码风格
 
 <!-- FILL: 项目特定的编码规范 -->
