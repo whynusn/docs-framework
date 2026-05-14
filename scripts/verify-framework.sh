@@ -46,18 +46,8 @@ done < <(find "$PROJECT_ROOT" -name '*.md' -not -path '*/.git/*' -print0)
 [[ $fc -eq 0 ]] && pass "无 FILL 标记"
 echo ""
 
-# 阶段3: CLAUDE行数
-echo "阶段 3：CLAUDE.md 行数"
-CF="$PROJECT_ROOT/CLAUDE.md"; [[ ! -f "$CF" ]] && CF="$PROJECT_ROOT/template/CLAUDE.md"
-if [[ -f "$CF" ]]; then
-  cl=$(wc -l < "$CF"); [[ $cl -le 15 ]] && pass "合规 ($cl 行)" || fail "过长 ($cl 行)"
-else
-  fail "不存在"
-fi
-echo ""
-
-# 阶段4: 链接
-echo "阶段 4：内部链接"
+# 阶段3: 内部链接
+echo "阶段 3：内部链接"
 bl=0; FA=("$PROJECT_ROOT" "-name" "*.md" "-not" "-path" "*/.git/*")
 is_framework_repo && FA+=("-not" "-path" "*/template/*")
 skipm=false; is_framework_repo && skipm=true
@@ -72,8 +62,8 @@ done < <(find "${FA[@]}" -print0)
 [[ $bl -eq 0 ]] && pass "链接有效" || fail "$bl 个断链"
 echo ""
 
-# 阶段5: 一致性
-echo "阶段 5：框架一致性"
+# 阶段4: 框架一致性
+echo "阶段 4：框架一致性"
 MF="$PROJECT_ROOT/docs/meta/README.md"
 [[ ! -f "$MF" ]] && MF="$PROJECT_ROOT/template/docs/meta/README.md"
 if [[ -f "$MF" ]]; then
@@ -87,8 +77,8 @@ is_framework_repo || AF="$PROJECT_ROOT/AGENTS.md"
 [[ -f "$AF" ]] && cat "$AF" | grep -q "权威矩阵" && pass "AGENTS 含权威矩阵" || fail "AGENTS 缺少权威矩阵"
 echo ""
 
-# 阶段6: 状态标记
-echo "阶段 6：文档状态标记"
+# 阶段5: 文档状态标记
+echo "阶段 5：文档状态标记"
 sok=true
 while IFS= read -r -d '' f; do
   [[ "$f" == *".git"* || "$f" == *"docs/history"* ]] && continue

@@ -169,7 +169,6 @@ AGENTS.md > guides > ARCHITECTURE.md > decisions > reference > history/
 - [ ] 未在多处重复描述同一事实（除 L2/L3 复制规则允许外）
 - [ ] 新增 ADR 已编号并添加到 `decisions/README.md` 索引
 - [ ] `CHANGELOG.md` 已更新（若涉及用户可见变更）
-- [ ] `CLAUDE.md` ≤ 15 行，无项目文档内容
 
 ---
 

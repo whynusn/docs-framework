@@ -102,7 +102,7 @@ bash scripts/verify-framework.sh /path/to/target-project
 
 - [ ] `README.md` 存在且填充完成（无 `<!-- FILL: -->`）
 - [ ] `AGENTS.md` 存在且填充完成
-- [ ] `CLAUDE.md` ≤ 15 行（纯指针）
+- [ ] `CLAUDE.md` 简洁明了，仅做指针
 - [ ] `CHANGELOG.md` 存在
 - [ ] `docs/ARCHITECTURE.md` 存在且填充完成
 - [ ] `docs/meta/README.md` **未修改**

@@ -200,7 +200,7 @@ docs/
    - 明确说明"只有项目概述，架构见 ARCHITECTURE.md"
    - 规范化内容
 
-3. **template/CLAUDE.md** - 精简（保持 ≤ 15 行）
+3. **template/CLAUDE.md** - 精简（保持指针性质，不写文档内容）
 
 4. **template/docs/meta/README.md** - 升级为完整规范
    - 加入权威矩阵定义
@@ -258,7 +258,7 @@ docs/
 - [ ] `AGENTS.md`、`README.md`、`ARCHITECTURE.md` 的内容是否严格遵循新的契约？
 - [ ] `docs/meta/README.md` 是否准确描述了新的文档规范？
 - [ ] 所有内部链接是否有效？
-- [ ] `CLAUDE.md` 是否 ≤ 15 行且无项目文档内容？
+- [ ] `CLAUDE.md` 是否保持指针性质（仅指向 AGENTS.md，不写文档内容）？
 
 ### 4.2 框架的"吃自己的狗粮"验证
 
