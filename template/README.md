@@ -3,8 +3,6 @@
 
 <!-- FILL: 一句话描述项目是做什么的。示例：一个基于 PySide6 的中文打字练习应用。 -->
 
-> **文档框架**: [Docs Framework V2](https://github.com/your-org/docs-framework) · [规范体系](../docs/meta/README.md) · [AI 开发指南](./AGENTS.md)
-
 ---
 
 ## ⚡ 3 分钟快速体验
@@ -19,8 +17,6 @@
 # 3. 查看效果
 <!-- FILL: 打开浏览器或查看输出，示例：open http://localhost:8080 -->
 ```
-
-> 💡 提示：初次体验遇到问题？查看 [常见问题](../docs/guides/troubleshooting.md) 或阅读 [AI 开发指南](./AGENTS.md) § 已知陷阱。
 
 ---
 
@@ -59,13 +55,13 @@ cd <project-name>
 <!-- FILL: 开发服务器启动命令 -->
 ```
 
-详细步骤见 [操作手册 - 开发环境配置](../docs/guides/setup.md)。
+详细步骤见 [操作手册](./docs/guides/)。
 
 ---
 
 ## 🤝 贡献指南
 
-欢迎贡献！请先阅读 [AI 开发指南](./AGENTS.md) 了解编码规范，然后查看 [贡献流程](../docs/guides/contributing.md)（如有）。
+欢迎贡献！请先阅读 [AI 开发指南](./AGENTS.md) 了解编码规范。
 
 ## 许可
 

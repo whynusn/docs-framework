@@ -50,7 +50,7 @@ cp -r /path/to/docs-framework/template/* /path/to/target-project/
 
 # 确认复制结果
 ls /path/to/target-project/
-# 应看到: README.md  AGENTS.md  CLAUDE.md  CHANGELOG.md  docs/
+# 应看到: README.md  AGENTS.md  CLAUDE.md  CHANGELOG.md  scripts/  docs/
 ```
 
 > ⚠️ **注意**：`skills/` 目录已被 `docs/guides/` 替代（V2 改进）。如果目标项目已有旧版 `skills/` 操作手册，应迁移到 `docs/guides/`；不要在新模板中创建 `skills/`。

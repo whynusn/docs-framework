@@ -42,12 +42,16 @@ docs-framework/
 - `template/AGENTS.md` 中的"已知陷阱"章节应为空（由项目自行填充）
 - `template/ARCHITECTURE.md` 应为壳结构（章节标题 + 空内容指引）
 - 所有模板文件应包含 `<!-- FILL: -->` 注释标记需填充的位置
+- 所有模板文件应包含 `<!-- 状态: active -->` 文档状态标记（新增文件类型时）
+- `template/scripts/` 是复制到项目根目录的自动化脚本目录。新增脚本时更新 `skills/apply/SKILL.md` 中的文件清单
 
 ---
 
 ## 修改后验证
 
 - [ ] `template/` 下的文件是否仍保持项目无关？
-- [ ] `skills/apply/SKILL.md` 是否仍能正确指导应用流程？
-- [ ] 所有交叉引用链接有效？
+- [ ] `skills/apply/SKILL.md` 是否仍能正确指导应用流程？（如模板结构变更，需同步更新）
+- [ ] 所有交叉引用链接有效？（特别注意 `../docs/` vs `./docs/` 的区别）
 - [ ] 框架根目录的文档是否与 `template/` 中的规则一致？（吃自己的狗粮）
+- [ ] 新引入的规则/规范是否已在 `template/docs/meta/README.md` 中定义？
+- [ ] `scripts/` 目录中有无需要同步到 `template/scripts/` 的变更？
