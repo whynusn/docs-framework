@@ -60,7 +60,7 @@ ls /path/to/target-project/
 按**优先级从高到低**填充：
 
 | 优先级 | 文件 | 操作 | 预计耗时 |
-|:---:|:---|:---|:---|
+|:---:|:---|:---|:---:|
 | 🔴 必须 | `README.md` | 填充项目名称、一句话描述、快速开始、技术栈 | 2 min |
 | 🔴 必须 | `AGENTS.md` | 填充"代码风格"和"已知陷阱"章节 | 3 min |
 | 🔴 必须 | `docs/ARCHITECTURE.md` | 填充架构信息（一句话理解、目录结构、技术栈、分层、依赖） | 3 min |
@@ -135,39 +135,6 @@ git commit -m "docs: 初始化 docs-framework V2 文档体系
 
 ---
 
-## V2 新增功能说明
-
-### 权威矩阵（自动冲突判定）
-
-应用框架后，项目开发者可使用权威矩阵自动判定文档冲突：
-
-**事实链**（信息准确度）：`源码 > ARCHITECTURE > reference > decisions > AGENTS > guides > history`
-- 用途：有人问"这个参数叫什么"时
-- 示例：源码和 reference 表格不一致 → 信源码
-
-**操作链**（行为合规性）：`AGENTS > guides > ARCHITECTURE > decisions > reference > history`
-- 用途：有人问"我该怎么做"时
-- 示例：AGENTS.md 禁止某操作，guide 建议这样做 → 遵守 AGENTS.md
-
-### 分级复制规则（防止信息漂移）
-
-| 级 | 规则 | 标注 | 场景 |
-|----|------|------|------|
-| L1 | 仅链接，不复制 | `@see docs/reference/config.md` | **默认**，所有引用 |
-| L2 | 复制 1-3 行摘要 | `@summary from:docs/reference/config.md` | 快速查询 |
-| L3 | 完整复制+日期 | `@snapshot from:docs/reference/config.md verified:2025-01-15` | 稳定规范 |
-
-### 文档状态标记
-
-所有文档支持状态追踪：
-```markdown
-# 文档标题
-<!-- 状态: active | draft | deprecated | archived -->
-<!-- 最后验证: YYYY-MM-DD -->
-```
-
----
-
 ## 常见问题
 
 **Q: 应用后多久需要重新验证？**
@@ -189,56 +156,32 @@ A: 不需要。保留目录但不填内容即可。
 
 ## 日常维护
 
-### 周期性任务
+### 周期性维护任务
 
 | 任务 | 频率 | 执行方式 |
 |:---|:---|:---|
 | 链接有效性检查 | 月 | `scripts/verify-framework.sh` |
-| 权威矩阵应用检查 | 月 | 是否有新的文档冲突？ |
 | 内容契约遵守检查 | 月 | 各文件是否在自己的职责范围内？ |
 | L3 快照验证 | 季 | `verified:YYYY-MM-DD` 是否过期？ |
 | CHANGELOG.md 更新 | 每次发布 | 记录版本变更 |
 
----
-
-**相关文档**：
-- `template/docs/meta/README.md` — 框架规范（权威矩阵、内容契约、分级复制）
-- `template/AGENTS.md` — 目标项目的 AI 规则（权威矩阵、内容契约完整版）
-- `/README.md` — 框架概述（含快速入门）
-
----
-
-## 应用后的日常维护
-
-### 周期性维护任务
-
-| 任务 | 频率 | 检查清单 |
-|-----|------|--------|
-| 链接有效性 | 月 | 运行验证脚本，检查 `@see` 链接是否仍有效 |
-| 权威矩阵应用 | 月 | 是否有新的文档冲突？是否遵循了权威矩阵规则？ |
-| 内容契约遵守 | 月 | 各文件是否在自己的职责范围内？有无冲突内容重复？ |
-| L3 快照验证 | 季 | `verified:YYYY-MM-DD` 的日期是否超过 3 个月？需要更新吗？ |
-| CHANGELOG.md | 每次发布 | 记录版本变更 |
-
 ### 常见维护场景
 
 **场景 1：发现新坑位**
-```
+```bash
 → 更新 AGENTS.md § 已知陷阱
-→ 标注来源和解决方案
 → 提交：git commit -m "docs: 添加已知陷阱 - [问题名称]"
 ```
 
 **场景 2：API 或配置改变**
-```
+```bash
 → 更新 docs/reference/ 中的表格
-→ 检查是否有 L2/L3 复制需要同步更新
 → 运行验证脚本确保链接仍有效
 → 提交：git commit -m "docs: 更新 API/配置参考"
 ```
 
 **场景 3：架构变更**
-```
+```bash
 → 更新 ARCHITECTURE.md（事实链最高优先级）
 → 在 docs/decisions/ 创建新架构决策记录
 → 检查是否需要更新 AGENTS.md 或 docs/guides/

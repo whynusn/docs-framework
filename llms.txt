@@ -1,0 +1,72 @@
+# Docs Framework V2 — AI-Ready Documentation
+
+## Quick Reference
+
+**What is this?** A production-ready documentation framework that works for both AI Agents and human developers.
+
+**Version:** V2.1
+**Last verified:** 2026-05-14
+
+## Structure
+
+```
+docs-framework/
+├── README.md           ← Framework user guide (human)
+├── AGENTS.md           ← AI development rules
+├── CLAUDE.md           ← Thin pointer → AGENTS.md
+├── MIGRATION.md        ← V1 → V2 upgrade guide
+├── template/           ← 📦 Output: copy to target project
+│   ├── README.md
+│   ├── AGENTS.md
+│   ├── CLAUDE.md
+│   ├── CHANGELOG.md
+│   └── docs/
+│       ├── ARCHITECTURE.md
+│       ├── reference/
+│       ├── guides/
+│       ├── examples/
+│       ├── decisions/
+│       ├── history/
+│       └── meta/README.md  ← Document system spec (do not modify)
+├── skills/apply/SKILL.md  ← AI agent instruction to apply framework
+└── scripts/verify-framework.sh  ← Integrity validator
+```
+
+## Core Concepts
+
+| Concept | What it solves | How it works |
+|:---|:---|:---|
+| **Authority Matrix** | Document conflicts | Two chains: fact reliability + action priority |
+| **Content Contract** | Info duplication | Each fact lives in one place only |
+| **Graded Copying** | AI context efficiency | L1=link only, L2=1-3 line summary, L3=snapshot+date |
+
+## Authority Chains
+
+**Fact disputes** (source code > ARCHITECTURE > reference > decisions > AGENTS > guides > history)
+**Action disputes** (AGENTS > guides > ARCHITECTURE > decisions > reference > history)
+**Cross-dimensional** → Ask human, never guess
+
+## AI Reading Order (first contact)
+
+1. AGENTS.md — rules + authority matrix (5 min)
+2. ARCHITECTURE.md — architecture overview (5 min)
+3. guides/ / reference/ — task-specific (on demand)
+
+## Apply to Your Project
+
+```bash
+# Copy template files to your project
+cp -r template/* /path/to/your-project/
+
+# Fill <!-- FILL: --> markers, then verify
+bash scripts/verify-framework.sh /path/to/your-project
+```
+
+Or ask an AI agent: "apply docs-framework to this project"
+
+## Document Templates
+
+Each template file uses `<!-- FILL: -->` markers for project-specific content. After filling, remove the markers.
+
+See `template/docs/meta/README.md` for document system spec.
+See `skills/apply/SKILL.md` for step-by-step application guide.
